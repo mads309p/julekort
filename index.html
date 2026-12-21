@@ -157,7 +157,7 @@ body.game-active .flake{display:none}
 </style>
 </head>
 <body>
-<script id="card-data" type="application/json">{"recipient":false,"frontTitle":"","frontNote":"","machineTitle":"","machineNote":"","gifts":[{"title":"En tur i biografen","message":""},{"title":"","message":""},{"title":"","message":""}]}</script>
+<script id="card-data" type="application/json">{"recipient":true,"frontTitle":"Sarah \u003c3","frontNote":"Hej søde. Her kommer et alternativt julekort, der også gemmer på en lille overraskelse som vi kan dele, for det har du fortjent!","machineTitle":"Træk en bold og se hvad der gemmer sig ","machineNote":"Nogle af gaverne kan både indløses i København og Århus","gifts":[{"title":"En tur i biografen","message":"Du har vundet en tur i biffen til en valgfri film "},{"title":"Tur på museum","message":"Du har vundet en tur på et valgfrit museum "},{"title":"Sauna + massage ","message":"Du har vundet en tur i sauna og efterfølgende en massage "}]}</script>
 <div class="background" aria-hidden="true"></div>
 <span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✳</span><span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✧</span><span class="flake" aria-hidden="true">❄</span>
 <div class="snowfall" aria-hidden="true"><span style="--x:7%;--size:25px;--speed:15s;--delay:-9s;--sway:34px;--color:#dfa3b5;--static-top:5%">❄</span><span style="--x:17%;--size:18px;--speed:12s;--delay:-2s;--sway:-25px;--color:#a4c6b7;--static-top:22%">✧</span><span style="--x:27%;--size:30px;--speed:18s;--delay:-7s;--sway:42px;--color:#e3adb8;--static-top:39%">❅</span><span style="--x:37%;--size:13px;--speed:13s;--delay:-8s;--sway:18px;--color:#d7b4bd;--static-top:56%">✦</span><span style="--x:48%;--size:21px;--speed:17s;--delay:-1s;--sway:-38px;--color:#f3c4d2;--static-top:73%">❄</span><span style="--x:58%;--size:16px;--speed:14s;--delay:-10s;--sway:28px;--color:#b4d2c0;--static-top:90%">✧</span><span style="--x:67%;--size:28px;--speed:21s;--delay:-4s;--sway:-27px;--color:#dfa3b5;--static-top:17%">❄</span><span style="--x:78%;--size:22px;--speed:12s;--delay:-6s;--sway:32px;--color:#dba8b6;--static-top:34%">❅</span><span style="--x:91%;--size:34px;--speed:19s;--delay:-13s;--sway:-35px;--color:#ebacbe;--static-top:51%">❄</span><span style="--x:3%;--size:14px;--speed:10s;--delay:-3s;--sway:24px;--color:#edc3cd;--static-top:68%">✧</span><span style="--x:12%;--size:35px;--speed:23s;--delay:-18s;--sway:36px;--color:#e8b6c4;--static-top:85%">❅</span><span style="--x:31%;--size:20px;--speed:16s;--delay:-11s;--sway:32px;--color:#b0c9b8;--static-top:12%">❄</span><span style="--x:53%;--size:15px;--speed:12s;--delay:-8s;--sway:-24px;--color:#e6b3bb;--static-top:29%">✧</span><span style="--x:72%;--size:13px;--speed:15s;--delay:-12s;--sway:31px;--color:#e5aabc;--static-top:46%">✦</span><span style="--x:84%;--size:17px;--speed:14s;--delay:-1s;--sway:-26px;--color:#a7c7b9;--static-top:63%">❆</span><span style="--x:97%;--size:20px;--speed:17s;--delay:-8s;--sway:-35px;--color:#d9a1b5;--static-top:80%">❄</span></div>
@@ -208,32 +208,20 @@ const fields=['frontTitle','frontNote','machineTitle','machineNote'];
 const colors=[['#fff2ef','#e781a0'],['#fdfef0','#8ab9a5'],['#fff9e7','#ebbd71']];
 function clean(value,max){return typeof value==='string'?value.slice(0,max):''}
 function normalize(data){return {recipient:!!data.recipient,...Object.fromEntries(fields.map(k=>[k,clean(data[k],k.endsWith('Title')?160:1500)])),gifts:[0,1,2].map(i=>({title:clean(data.gifts?.[i]?.title,140),message:clean(data.gifts?.[i]?.message,1500)}))}}
-function decodeHash(){try{const raw=location.hash.match(/^#kort=(.+)$/)?.[1];if(!raw)return null;const bytes=Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return normalize({...JSON.parse(new TextDecoder().decode(bytes)),recipient:true})}catch{return null}}
-let config=decodeHash()||normalize(defaults);
-if(!config.recipient){try{const stored=localStorage.getItem('julepost-card-v1');if(stored)config=normalize({...JSON.parse(stored),recipient:false})}catch{}}
+// The final card is personalized directly in the file. No browser storage
+// or URL fragment is required, and no card-editing interface is available.
+const config=normalize(defaults);
 const isReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const delay=(f,ms)=>setTimeout(f,isReduced?Math.min(ms,60):ms);
 function render(){document.body.classList.add('recipient');for(const field of fields){const el=$(field);el.textContent=config[field];el.hidden=!config[field].trim()}$('letterWriting').textContent=config.frontTitle.trim()||'Glædelig jul'}
 render();
 let phase='idle',current=null,openTimer=null,drawTimer=null;
 const windowBalls=[...document.querySelectorAll('.window .capsule')];
-const drawsInMemory=new Map();
-function drawKey(){
-  // Distinguish the editor preview from a given personalized recipient card.
-  const text=JSON.stringify(config);
-  let hash=2166136261;
-  for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619)>>>0;
-  return 'julepost-draw-v2-'+(config.recipient?'recipient-':'preview-')+hash.toString(36);
-}
-function getDraw(){
-  const key=drawKey(),valid=v=>v&&Number.isInteger(v.index)&&v.index>=0&&v.index<3&&typeof v.revealed==='boolean';
-  try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved)){drawsInMemory.set(key,saved);return saved}}catch{}
-  return drawsInMemory.get(key)||null;
-}
-function persistDraw(record){
-  const key=drawKey();drawsInMemory.set(key,record);
-  try{localStorage.setItem(key,JSON.stringify(record))}catch{}
-}
+// A single draw per loaded page: reopening the envelope does not reroll,
+// but a real browser refresh creates a new draw.
+let drawRecord=null;
+function getDraw(){return drawRecord}
+function persistDraw(record){drawRecord=record}
 function showPage(which){const front=which==='front';document.body.classList.toggle('game-active',!front);$('frontPage').hidden=!front;$('machinePage').hidden=front;window.scrollTo({top:0,behavior:'instant'});}
 function color(el,index){el.style.setProperty('--top',colors[index][0]);el.style.setProperty('--bottom',colors[index][1]);}
 function restoreMachine(){
@@ -257,7 +245,7 @@ $('envelopeBtn').addEventListener('click',()=>{$('envelopeBtn').classList.add('o
 $('backBtn').addEventListener('click',()=>{resetFront();$('envelopeBtn').focus({preventScroll:true})});
 function draw(){
   if(phase!=='idle')return;
-  // Commit immediately so returning to the envelope or refreshing cannot reroll.
+  // Commit immediately so returning to the envelope cannot reroll; refresh starts fresh.
   if(getDraw()){restoreMachine();return}
   current=Math.floor(Math.random()*3);
   persistDraw({index:current,revealed:false});
