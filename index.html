@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f2">
+<title>En lille juleoverraskelse</title>
+<meta name="description" content="Et lille julekort med tre hemmelige oplevelser.">
+<style>
+:root{--ink:#702e42;--berry:#c53b50;--red:#cf485c;--rose:#f7b8c5;--pink:#fbe2e8;--paper:#fffaf6;--green:#519480;--gold:#eab45c;--muted:#a26672;--line:#e6bdc2}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff1f2;color:var(--ink);font-family:ui-rounded,"Nunito","Avenir Next","Trebuchet MS",system-ui,sans-serif}
+body{display:flex;flex-direction:column;margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 40%,#fffdf9 0%,#fff5f4 44%,#fce5ea 100%);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8a9e77;outline-offset:4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.background{position:fixed;inset:0;pointer-events:none;overflow:hidden;background-image:radial-gradient(#dab5bb 1px,transparent 1px);background-size:27px 27px;opacity:.36;mask-image:radial-gradient(ellipse,transparent 15%,#000 85%)}
+.flake{position:fixed;pointer-events:none;color:#d9a1ae;font-size:clamp(18px,2.4vw,36px);opacity:.5;animation:drift 5s ease-in-out infinite alternate}
+.flake:nth-child(2){left:8%;top:19%;animation-delay:-1s}.flake:nth-child(3){left:87%;top:27%;animation-delay:-2.7s;font-size:44px}.flake:nth-child(4){left:15%;top:79%;font-size:27px;animation-delay:-3.3s}.flake:nth-child(5){left:83%;top:75%;animation-delay:-.4s}.flake:nth-child(6){left:44%;top:7%;font-size:19px;animation-delay:-4s}
+@keyframes drift{to{transform:translateY(12px) rotate(12deg)}}
+.topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,3vw,34px) clamp(18px,4vw,54px);width:100%;max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b8707d}
+.brand .heart{color:var(--berry);font-size:20px;letter-spacing:0}
+.ghost{border:1px solid #e6b8bf;background:rgba(255,251,249,.8);border-radius:999px;padding:10px 17px;font-size:14px;font-weight:750;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .2s}
+.ghost:hover{background:#fff;transform:translateY(-2px)}
+main{flex:1;display:grid;min-width:0}.page{position:relative;display:grid;place-items:center;min-height:0;padding:16px 20px 46px;isolation:isolate;text-align:center}
+.intro-content{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}
+.tiny{font-size:12px;letter-spacing:.19em;font-weight:900;text-transform:uppercase;color:#ba7180}
+h1,h2,p{margin:0}
+.headline{font-size:clamp(29px,5.3vw,54px);font-weight:850;line-height:1.04;letter-spacing:-.055em;color:#9e3b50;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:balance}
+.custom-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;color:#985f6a;max-width:490px;margin:0 auto}
+.envelope-btn{position:relative;display:block;width:min(91vw,440px);aspect-ratio:1.46;border:0;background:transparent;padding:0;perspective:1000px;outline-offset:10px;margin:52px auto 28px;filter:drop-shadow(0 21px 24px #a64c5d2b);transition:transform .35s ease}
+.envelope-btn:hover{transform:translateY(-6px) rotate(-1deg)}
+.envelope-btn.opening{transform:translateY(0);cursor:default}
+.envelope{position:absolute;inset:3% 0 0;background:#fbdbe1;border:2px solid #c7808b;border-radius:12px;box-shadow:0 6px 0 #e9a1af}
+.letter{position:absolute;top:8%;left:5%;width:90%;height:83%;border:1.5px solid #e3b2b9;border-radius:9px;background:repeating-linear-gradient(0deg,#fffdfa 0px,#fffdfa 27px,#f6e1e3 28px);display:grid;align-content:center;justify-items:center;gap:6px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .38s;transform:translateY(-6%);z-index:1;box-shadow:0 -4px 10px #b36b7921}
+.letter .letter-heart{font-size:30px;color:#ce5265;line-height:1.2}.letter .letter-writing{font-family:Georgia,serif;font-style:italic;font-size:23px;color:#a35e6c;padding:0 20px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.envelope-front{position:absolute;inset:3% 0 0;z-index:3;overflow:hidden;border-radius:10px;pointer-events:none;border:2px solid #c7808b}
+.envelope-front:before,.envelope-front:after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#ffe4e8 15%,#f8bcc9 80%);clip-path:polygon(0 0,58% 64%,0 100%)}
+.envelope-front:after{background:linear-gradient(220deg,#ffe7eb 15%,#f3acbb 80%);clip-path:polygon(100% 0,42% 64%,100% 100%)}
+.envelope-bottom{position:absolute;inset:3% 0 0;z-index:4;border-radius:10px;background:linear-gradient(150deg,#fff0f0,#f8c5cf);clip-path:polygon(0 100%,50% 38%,100% 100%);box-shadow:inset 0 -12px 20px #d28b9b22;pointer-events:none}
+.envelope-folds{position:absolute;inset:3% 0 0;z-index:5;pointer-events:none;border-radius:10px;background:linear-gradient(30deg,transparent 49.7%,#d89ba7 50%,transparent 50.4%) bottom left/50% 61% no-repeat,linear-gradient(-30deg,transparent 49.7%,#d89ba7 50%,transparent 50.4%) bottom right/50% 61% no-repeat;opacity:.75}
+.flap{position:absolute;inset:3% 0 0;z-index:6;transform-origin:50% 0%;transition:transform .65s cubic-bezier(.4,.1,.3,1),z-index .01s .31s;backface-visibility:visible}
+.flap:before{content:"";position:absolute;inset:0;background:#c7808b;border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 64%)}
+.flap:after{content:"";position:absolute;inset:2px;background:linear-gradient(180deg,#fbd5de,#ffeef1);border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 63%)}
+.seal{position:absolute;left:50%;top:59%;width:66px;aspect-ratio:1;transform:translate(-50%,-50%);z-index:8;display:grid;place-items:center;color:#fff4ed;background:radial-gradient(circle,#d65566 0 46%,#bf344f 47% 54%,#ed8390 55% 60%,#c7475d 61%);border-radius:46% 52% 47% 54%;box-shadow:0 5px 5px #9a344140,inset 0 0 0 2px #df7686;font-size:31px;transition:transform .3s,opacity .25s}
+.seal:before{content:"♡";text-shadow:1px 1px #a7314e}
+.stamp{position:absolute;width:58px;aspect-ratio:.86;top:9%;right:5%;z-index:7;border:3px dotted #f8fbf2;background:#b9d1bc;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:1px 2px 3px #a35b602e;color:#497a62;transition:opacity .25s}
+.stamp span{font-size:30px;line-height:1}
+.envelope-btn.opening .seal,.envelope-btn.opening .stamp{opacity:0;transform:translate(-50%,-60%) scale(.8)}
+.envelope-btn.opening .flap{transform:rotateX(180deg);z-index:0}
+.envelope-btn.opening .letter{transform:translateY(-68%) rotate(-2deg)}
+.sprig{position:absolute;font-size:32px;color:#639980;left:4%;bottom:4%;z-index:7;transform:rotate(-25deg);pointer-events:none}
+.sparkle{position:absolute;color:#d9a252;font-size:38px;pointer-events:none;line-height:1;animation:twinkle 2.4s ease-in-out infinite alternate}
+.sparkle.a{left:-6%;top:-10%}.sparkle.b{right:-9%;bottom:10%;font-size:28px;animation-delay:-1.6s}.sparkle.c{right:11%;top:-17%;font-size:24px;animation-delay:-.6s}
+@keyframes twinkle{from{opacity:.52;transform:scale(.85)}to{opacity:1;transform:scale(1.13)}}
+.instruction{font-size:15px;font-weight:750;color:#ad6d79;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:9px}
+.instruction .mini-heart{color:#d25569;font-size:19px;animation:twinkle 1.8s infinite alternate}
+.primary{border:0;border-bottom:4px solid #9a3046;border-radius:999px;background:#d34a61;color:#fffaf7;padding:13px 24px;font-weight:850;box-shadow:0 4px 0 #eab9c5;transition:transform .15s,background .15s;min-height:48px}
+.primary:not(:disabled):hover{background:#bd344f;transform:translateY(-2px)}
+.primary:active{transform:translateY(2px);box-shadow:none}
+.primary:disabled{opacity:.58}
+.machine-page{align-content:center;gap:13px;padding-top:0;padding-bottom:24px;min-height:0}
+.machine-copy{display:grid;gap:7px;justify-items:center;margin-bottom:12px}
+.machine-copy .headline{font-size:clamp(25px,4.2vw,40px)}
+.machine-copy .custom-note{font-size:15px}
+.machine-shell{position:relative;width:min(83vw,302px);height:auto;aspect-ratio:302/388;margin:58px auto 3px;filter:drop-shadow(0 13px 12px #a965703c)}
+/* Original hand-drawn-style cat mascot */
+.cat{position:absolute;width:103px;height:80px;left:50%;top:-65px;transform:translateX(-50%) rotate(-4deg);z-index:7}
+.cat-ear{position:absolute;top:1px;width:33px;height:36px;background:#fff9ed;border:2px solid #82515a;transform:rotate(17deg) skewY(-10deg);border-radius:12px 78% 16px 10px}
+.cat-ear:before{content:"";background:#eeb7bd;width:17px;height:20px;position:absolute;top:7px;left:7px;border-radius:6px 66% 8px 6px}
+.cat-ear.left{left:12px;transform:rotate(-18deg) scaleX(-1)}.cat-ear.right{right:11px}
+.cat-face{position:absolute;width:88px;height:60px;background:#fff9ed;border:2px solid #82515a;border-radius:47% 47% 44% 44%;left:8px;top:17px;box-shadow:inset 0 -4px 0 #f7e9e2}
+.cat-eye{position:absolute;width:6px;height:10px;background:#6c4147;border-radius:50%;top:27px}.cat-eye.l{left:24px}.cat-eye.r{right:24px}
+.cat-nose{position:absolute;width:9px;height:6px;background:#d9958e;border-radius:50% 50% 55% 55%;top:34px;left:38px}
+.cat-smile{position:absolute;top:37px;left:35px;width:15px;height:9px;border-bottom:1.8px solid #82515a;border-radius:0 0 50% 50%}
+.cat-cheek{position:absolute;width:14px;height:6px;border-radius:60%;background:#f4c6c2;top:39px}.cat-cheek.l{left:10px}.cat-cheek.r{right:10px}
+.cat-mark{position:absolute;left:40px;top:7px;width:11px;height:11px;border-radius:30% 50% 55% 40%;background:#f3d9b8;transform:rotate(45deg)}
+.scarf{position:absolute;left:28px;top:68px;width:54px;height:12px;border:2px solid #447866;border-radius:12px;background:#80b395;z-index:2;transform:rotate(-5deg)}
+.scarf:after{content:"";width:13px;height:24px;border:2px solid #447866;border-radius:4px;position:absolute;right:4px;top:2px;transform:rotate(-19deg);background:repeating-linear-gradient(0deg,#91bd9f 0 5px,#d2e3bf 6px 8px)}
+.bow{width:53px;height:30px;position:relative;display:inline-block;filter:drop-shadow(0 1px 0 #aa3b52)}
+.bow:before,.bow:after{content:"";position:absolute;top:3px;width:26px;height:24px;border:2px solid #a4354b;background:linear-gradient(135deg,#f0828d,#d14a62);border-radius:70% 40% 40% 60%;transform:rotate(18deg);left:0}
+.bow:after{left:auto;right:0;transform:scaleX(-1) rotate(18deg)}
+.bow b{position:absolute;z-index:1;background:#e96475;border:2px solid #a4354b;border-radius:40%;width:15px;height:16px;top:7px;left:19px}
+.cat .bow{position:absolute;transform:scale(.64) rotate(28deg);top:3px;right:-6px}
+.machine-body{position:absolute;inset:0;background:linear-gradient(90deg,#f8bdc9 0%,#fce6e9 11%,#fbd0d9 87%,#ec9bac 100%);border:2.5px solid #9a5968;border-radius:26px 26px 18px 18px;box-shadow:inset 0 0 0 5px #ffe2e6}
+.machine-top{position:absolute;inset:0 0 auto;height:13.6%;background:repeating-linear-gradient(125deg,#d85668 0 25px,#ed8791 25px 48px);border:2.5px solid #a43e52;border-radius:23px 23px 11px 11px;box-shadow:inset 0 4px 0 #fac7ce,0 3px 0 #ab5a6b55;z-index:3}
+.machine-top:after{content:"";position:absolute;inset:7px 8px auto;height:9px;background:#fff5ee;border-radius:100% 70% 35% 45%;opacity:.94}
+.machine-label{position:absolute;z-index:4;top:6.4%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffaf4;border:1.5px solid #ae5463;padding:4px 15px;border-radius:18px;font-size:12px;font-weight:950;letter-spacing:.15em;color:#c74e62;box-shadow:0 2px 0 #b34e6655}
+.window{position:absolute;inset:13.6% 6.7% auto;height:46.5%;overflow:hidden;border:2.5px solid #865867;border-radius:12px 12px 22px 22px;background:linear-gradient(140deg,#dcece3,#f6faf1 32%,#c3ddd7);box-shadow:inset 0 0 0 5px #fdfcf4,inset 0 -13px 22px #8aa8a46e,0 3px 0 #dd9aa9}
+.window:before{content:"✧  ✦  ✧";position:absolute;top:12%;left:10%;color:#e1b77b;font-size:21px;letter-spacing:20px;white-space:nowrap}
+.window:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(118deg,transparent 0 15%,#fff9 15.4% 19%,transparent 19.5% 23%,#fff7 23.3% 24.7%,transparent 25% 80%,#fff5 80% 87%,transparent 87%);z-index:5}
+.shelf{position:absolute;bottom:9px;left:8px;right:8px;height:8px;background:#aecac1;border-radius:50%;opacity:.8}
+.capsule{--top:#fff2df;--bottom:#d9697b;width:33%;aspect-ratio:1;position:absolute;border:2px solid #865867;border-radius:50%;background:linear-gradient(180deg,var(--top) 0%,var(--top) 47%,#bd879055 48%,var(--bottom) 52%,var(--bottom) 100%);box-shadow:inset -6px -9px 0 #8e566519,inset 5px 4px 0 #ffffff66,0 3px 3px #8e596935;transform:rotate(-20deg);transition:opacity .35s,transform .5s;display:grid;place-items:center}
+.capsule:before{position:absolute;content:"";width:100%;height:2px;top:49%;left:0;background:#925a6b77;border-radius:50%}
+.capsule:after{content:"♡";position:absolute;top:12%;font-size:26px;line-height:1;color:#a65367;transform:rotate(10deg)}
+.capsule.pink{--top:#fff2ef;--bottom:#e781a0;left:8%;bottom:9%;transform:rotate(-20deg)}
+.capsule.green{--top:#fdfef0;--bottom:#8ab9a5;right:7%;bottom:8%;transform:rotate(20deg);z-index:2}
+.capsule.gold{--top:#fff9e7;--bottom:#ebbd71;bottom:43%;left:34%;z-index:1;transform:rotate(10deg)}
+.capsule.used{opacity:0;transform:translateY(35px) scale(.5)}
+.machine-shell.shaking .capsule:not(.used){animation:jostle .19s infinite alternate}
+@keyframes jostle{to{translate:3px -6px;rotate:7deg}}
+.machine-lower{position:absolute;top:63%;left:6.7%;right:6.7%;height:31%;border:2px solid #c67f8c;background:#fff5ef;border-radius:10px;box-shadow:inset 0 4px 0 #fff,0 3px 0 #d892a1}
+.coin{position:absolute;top:13%;left:8%;border:1.5px solid #bf8d96;border-radius:10px;background:#f6dba9;padding:5px 9px;color:#996436;font-size:12px;font-weight:900;letter-spacing:.03em;transform:rotate(-4deg)}
+.divider-line{position:absolute;top:46%;left:9%;width:20%;height:2px;background:#e3bac0;border-radius:3px}
+.knob{position:absolute;left:32%;top:13%;width:35%;aspect-ratio:1;border:2.5px solid #a14c63;border-radius:50%;background:conic-gradient(#ec9db1,#e17893,#f5bdcd,#e17d95,#ec9db1);box-shadow:inset 0 0 0 4px #f7cbd4,0 4px 0 #ad576c;display:grid;place-items:center;transition:transform .65s cubic-bezier(.15,.6,.4,1);z-index:4}
+.knob:before{content:"";position:absolute;border:2px dashed #fff2ec;border-radius:50%;inset:8px;opacity:.9}
+.knob-handle{display:block;width:75%;height:28%;border:2px solid #af6679;border-radius:7px;background:linear-gradient(180deg,#fff9f2,#f4c5cf);box-shadow:0 3px 0 #b95f75;transform:rotate(-20deg);position:relative}
+.knob:disabled{opacity:.8;cursor:default}
+.knob:not(:disabled):hover{scale:1.05}
+.knob-label{position:absolute;bottom:4%;left:2%;width:66%;font-size:11px;font-weight:750;letter-spacing:.03em;color:#b06e80}
+.tray{position:absolute;right:4%;bottom:10%;width:27%;height:56%;background:linear-gradient(180deg,#8d5568,#b27c8c 65%,#754657);border:2px solid #825363;border-radius:12px 12px 7px 7px;box-shadow:inset 0 6px 2px #542e3d33;overflow:hidden;display:grid;place-items:center}
+.tray .capsule{width:72%;left:auto;right:auto;bottom:7%;z-index:2;opacity:0;transform:translateY(-65px) rotate(15deg);pointer-events:none}
+.tray.ready{cursor:pointer;box-shadow:0 0 0 5px #dab16f66,inset 0 5px 2px #542e3d33}
+.tray.ready .capsule{opacity:1;transform:translateY(0) rotate(8deg);pointer-events:auto;animation:drop .45s cubic-bezier(.2,.7,.45,1.25)}
+@keyframes drop{from{transform:translateY(-60px) rotate(-60deg)}to{transform:translateY(0) rotate(8deg)}}
+.tray:after{content:"";position:absolute;bottom:1px;left:4px;right:4px;height:6px;background:#f3b2c1;border-radius:0 0 4px 4px;opacity:.5}
+.machine-base{position:absolute;bottom:0;left:-1%;right:-1%;height:6%;border:2px solid #a14c63;border-radius:8px 8px 12px 12px;background:linear-gradient(#e87c8e,#c34c64);box-shadow:inset 0 3px 0 #fbc0c7}
+.machine-foot{position:absolute;bottom:-6px;width:22%;height:10px;border:2px solid #a14c63;border-radius:0 0 7px 7px;background:#edb3c1;z-index:-1}
+.machine-foot.left{left:8%}.machine-foot.right{right:8%}
+.machine-status{font-size:14px;color:#995c6f;min-height:22px;font-weight:800}
+.machine-actions{display:grid;gap:9px;justify-items:center;width:100%;margin-top:0}
+.text-button{font-size:14px;border:0;background:transparent;color:#a15e70;font-weight:750;text-decoration:underline;text-underline-offset:4px;padding:5px 8px}
+.modal{position:fixed;inset:0;z-index:20;background:#6630436b;backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;overflow:auto}
+.dialog{width:min(100%,438px);max-height:calc(100svh - 40px);overflow:auto;background:#fffaf4;border:2px solid #d5a1aa;border-radius:28px;box-shadow:0 12px 0 #8b41553b,0 24px 50px #5326373d;padding:25px;position:relative;text-align:center}
+.prize-dialog{padding:30px 28px;display:grid;justify-items:center;gap:16px;animation:pop .4s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes pop{from{transform:translateY(17px) scale(.88);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.reveal-art{position:relative;width:126px;height:115px;margin:5px auto 0}
+.reveal-art .capsule{width:90px;left:18px;top:8px;transform:rotate(-17deg);transition:none}
+.reveal-art .capsule:after{font-size:35px}
+.reveal-art .sparkle{font-size:24px}
+.reveal-art .sparkle.a{left:0;top:0}.reveal-art .sparkle.b{right:-4px;bottom:14px}
+.reveal-art.opened .capsule{animation:capopen .6s forwards}
+@keyframes capopen{to{transform:rotate(-35deg) scale(.75) translate(-15px,5px);opacity:.5}}
+.reveal-art.opened:after{content:"♡";position:absolute;font-size:61px;color:#cf4f6b;top:0;left:35px;animation:heartup .55s both}
+@keyframes heartup{from{transform:scale(.1) translateY(36px);opacity:0}to{transform:scale(1) translateY(-9px);opacity:1}}
+.prize-dialog h2{color:#ac4057;font-size:30px;line-height:1.12;letter-spacing:-.04em;white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
+.prize-dialog .prize-body{color:#956571;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere;width:100%}
+.prize-dialog .primary{width:100%}
+.editor-dialog{text-align:left;width:min(100%,565px);padding:24px;display:grid;gap:18px}
+.editor-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.editor-header h2{font-size:27px;letter-spacing:-.05em;color:#a83c54}
+.editor-header p{margin-top:4px;color:#966570;font-size:14px;line-height:1.5}
+.close{border:1px solid #ecc8ce;background:#fff0f3;width:37px;height:37px;flex-shrink:0;border-radius:50%;font-size:23px;line-height:1;display:grid;place-items:center}
+.field-group{border-top:1px dashed #ddbac0;padding-top:14px;display:grid;gap:11px}
+.field-group h3{margin:0;font-size:16px;font-weight:900;color:#aa4d63}
+.field{display:grid;gap:5px}
+.field label{font-size:13px;font-weight:750;color:#986472}
+.field input,.field textarea{width:100%;border:1.5px solid #e6c3c9;border-radius:10px;background:#fffdfa;padding:10px 12px;color:#70364a;font-size:15px;line-height:1.45;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#be9ca5}
+.gift-editor{padding:12px;background:#fff1f3;border:1px solid #efd0d6;border-radius:13px;display:grid;gap:10px}
+.gift-name{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:850;color:#9f5568}
+.color-dot{width:14px;height:14px;border-radius:50%;background:#e58aa0;border:1px solid #b66b7e}.color-dot.green{background:#8cbaa4;border-color:#6b9b84}.color-dot.gold{background:#ecc07a;border-color:#bf9760}
+.editor-actions{display:grid;gap:10px}
+.editor-actions .row{display:flex;gap:9px;flex-wrap:wrap}
+.editor-actions .row button{flex:1}
+.notice{font-size:13px;color:#956d76;line-height:1.5}
+.toast{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);background:#763b4e;color:white;font-size:14px;font-weight:750;border-radius:30px;padding:12px 22px;box-shadow:0 5px 20px #78445744;max-width:90%;text-align:center}
+body.recipient .edit-only{display:none!important}
+body.recipient .topbar{justify-content:center}
+body.recipient .brand{opacity:.8}
+@media(min-height:850px){.machine-shell{width:min(83vw,334px)}.machine-page{gap:16px}}
+@media(max-width:480px){.topbar{padding:14px 14px}.brand{font-size:11px;letter-spacing:.08em}.ghost{padding:9px 13px;font-size:13px}.page{min-height:0;padding-bottom:35px}.envelope-btn{width:min(84vw,440px);margin-top:45px}.seal{width:56px;font-size:27px}.stamp{width:45px}.intro-content{gap:12px}.machine-page{padding-top:8px;gap:10px;min-height:0}.machine-shell{width:min(79vw,288px);margin-top:56px}.machine-copy{margin-bottom:10px}.machine-label{font-size:11px}.knob-label{font-size:10px}.coin{font-size:10px}.window:before{font-size:17px;letter-spacing:15px}.dialog{padding:21px 20px}.modal{padding:12px}}
+@media(max-height:700px) and (min-width:500px){.machine-shell{width:255px}.machine-page{gap:8px}.machine-copy{margin-bottom:7px}.topbar{padding-top:14px;padding-bottom:14px}.machine-copy .headline{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Falling kawaii snow on the gacha scene. */
+.snowfall{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body.game-active .snowfall{display:block}
+body.game-active .flake{display:none}
+.snowfall span{position:absolute;top:-8vh;left:var(--x);font-size:var(--size);font-weight:500;line-height:1;text-shadow:0 1px 0 #fff,0 1px 7px #fff9;color:var(--color,#d698ad);opacity:.69;animation:snowfall var(--speed) var(--delay) linear infinite;will-change:transform}
+@keyframes snowfall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(var(--sway),54vh,0) rotate(150deg)}100%{transform:translate3d(0,116vh,0) rotate(310deg)}}
+@media(max-width:480px){.snowfall span{font-size:calc(var(--size) * .82)}.machine-shell{width:min(79vw,288px,max(226px,calc((100svh - 286px) * .78)))}.machine-page{padding-bottom:25px}.cat{scale:.95;transform-origin:center bottom}}
+@media(prefers-reduced-motion:reduce){.snowfall span{animation:none;top:var(--static-top)}}
+</style>
+</head>
+<body>
+<script id="card-data" type="application/json">{"recipient":false,"frontTitle":"","frontNote":"","machineTitle":"","machineNote":"","gifts":[{"title":"En tur i biografen","message":""},{"title":"","message":""},{"title":"","message":""}]}</script>
+<div class="background" aria-hidden="true"></div>
+<span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✳</span><span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✧</span><span class="flake" aria-hidden="true">❄</span>
+<div class="snowfall" aria-hidden="true"><span style="--x:7%;--size:25px;--speed:15s;--delay:-9s;--sway:34px;--color:#dfa3b5;--static-top:5%">❄</span><span style="--x:17%;--size:18px;--speed:12s;--delay:-2s;--sway:-25px;--color:#a4c6b7;--static-top:22%">✧</span><span style="--x:27%;--size:30px;--speed:18s;--delay:-7s;--sway:42px;--color:#e3adb8;--static-top:39%">❅</span><span style="--x:37%;--size:13px;--speed:13s;--delay:-8s;--sway:18px;--color:#d7b4bd;--static-top:56%">✦</span><span style="--x:48%;--size:21px;--speed:17s;--delay:-1s;--sway:-38px;--color:#f3c4d2;--static-top:73%">❄</span><span style="--x:58%;--size:16px;--speed:14s;--delay:-10s;--sway:28px;--color:#b4d2c0;--static-top:90%">✧</span><span style="--x:67%;--size:28px;--speed:21s;--delay:-4s;--sway:-27px;--color:#dfa3b5;--static-top:17%">❄</span><span style="--x:78%;--size:22px;--speed:12s;--delay:-6s;--sway:32px;--color:#dba8b6;--static-top:34%">❅</span><span style="--x:91%;--size:34px;--speed:19s;--delay:-13s;--sway:-35px;--color:#ebacbe;--static-top:51%">❄</span><span style="--x:3%;--size:14px;--speed:10s;--delay:-3s;--sway:24px;--color:#edc3cd;--static-top:68%">✧</span><span style="--x:12%;--size:35px;--speed:23s;--delay:-18s;--sway:36px;--color:#e8b6c4;--static-top:85%">❅</span><span style="--x:31%;--size:20px;--speed:16s;--delay:-11s;--sway:32px;--color:#b0c9b8;--static-top:12%">❄</span><span style="--x:53%;--size:15px;--speed:12s;--delay:-8s;--sway:-24px;--color:#e6b3bb;--static-top:29%">✧</span><span style="--x:72%;--size:13px;--speed:15s;--delay:-12s;--sway:31px;--color:#e5aabc;--static-top:46%">✦</span><span style="--x:84%;--size:17px;--speed:14s;--delay:-1s;--sway:-26px;--color:#a7c7b9;--static-top:63%">❆</span><span style="--x:97%;--size:20px;--speed:17s;--delay:-8s;--sway:-35px;--color:#d9a1b5;--static-top:80%">❄</span></div>
+<header class="topbar"><div class="brand"><span class="heart">♡</span> Julepost</div><button class="ghost edit-only" id="editBtn" type="button" aria-label="Redigér julekort">✎ <span>Redigér kort</span></button></header>
+<main>
+<section class="page" id="frontPage" aria-label="Julekortets kuvert">
+<div class="intro-content">
+<div class="tiny">✧ &nbsp; Glædelig jul &nbsp; ✧</div>
+<h1 class="headline" id="frontTitle" hidden></h1>
+<p class="custom-note" id="frontNote" hidden></p>
+<button class="envelope-btn" id="envelopeBtn" aria-label="Åbn kuverten" type="button">
+<div class="envelope"></div><div class="letter"><span class="letter-heart">♡</span><span class="letter-writing" id="letterWriting">Glædelig jul</span></div>
+<div class="envelope-front"></div><div class="envelope-bottom"></div><div class="envelope-folds"></div><div class="flap"></div>
+<div class="stamp"><span>❄</span></div><div class="seal"></div><span class="sprig">✿</span>
+<span class="sparkle a">✦</span><span class="sparkle b">✧</span><span class="sparkle c">✧</span>
+</button>
+<p class="instruction" id="openInstruction"><span class="mini-heart">♡</span> Klik på kuverten for at åbne <span class="mini-heart">♡</span></p>
+</div>
+</section>
+<section class="page machine-page" id="machinePage" hidden aria-label="Gachamaskine">
+<div class="machine-copy"><div class="tiny">✧ &nbsp; Én af tre overraskelser &nbsp; ✧</div><h1 class="headline" id="machineTitle" hidden></h1><p class="custom-note" id="machineNote" hidden></p></div>
+<div class="machine-shell" id="machine">
+<div class="cat" aria-hidden="true"><div class="cat-ear left"></div><div class="cat-ear right"></div><div class="cat-face"><i class="cat-mark"></i><i class="cat-eye l"></i><i class="cat-eye r"></i><i class="cat-nose"></i><i class="cat-smile"></i><i class="cat-cheek l"></i><i class="cat-cheek r"></i></div><div class="scarf"></div><div class="bow"><b></b></div></div>
+<div class="machine-foot left"></div><div class="machine-foot right"></div><div class="machine-body"></div><div class="machine-top"></div><div class="machine-label">♡ JULEGACHA ♡</div>
+<div class="window" aria-hidden="true"><div class="shelf"></div><div class="capsule pink"></div><div class="capsule green"></div><div class="capsule gold"></div></div>
+<div class="machine-lower"><div class="coin" aria-hidden="true">♡ DREJ</div><div class="divider-line"></div>
+<button class="knob" id="knob" type="button" aria-label="Drej håndtaget"><span class="knob-handle"></span></button>
+<button class="tray" id="tray" type="button" aria-label="Tag kapslen" disabled><span class="capsule" id="trayCapsule"></span></button>
+</div><div class="machine-base"></div>
+</div>
+<div class="machine-status" id="status" role="status" aria-live="polite">Du kan trække én tilfældig kapsel</div>
+<div class="machine-actions"><button class="primary" id="actionBtn" type="button">Drej håndtaget</button><button class="text-button" type="button" id="backBtn">Tilbage til kuverten</button></div>
+</section>
+</main>
+<div class="modal" id="prizeModal" hidden>
+<section class="dialog prize-dialog" role="dialog" aria-modal="true" aria-labelledby="prizeTitle">
+<div class="reveal-art" id="revealArt" aria-hidden="true"><span class="capsule" id="revealCapsule"></span><span class="sparkle a">✦</span><span class="sparkle b">✧</span></div>
+<div class="tiny" id="prizeKicker">En lille overraskelse</div>
+<h2 id="prizeTitle">Din kapsel er klar</h2><p class="prize-body" id="prizeBody" hidden></p>
+<button class="primary" type="button" id="revealBtn">Åbn kapslen</button>
+</section>
+</div>
+<div class="modal" id="editorModal" hidden>
+<section class="dialog editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+<div class="editor-header"><div><h2 id="editorTitle">Gør kortet til dit eget</h2><p>Alle tekstfelter må være tomme. Dine ændringer gemmes i denne browser.</p></div><button class="close" id="closeEdit" aria-label="Luk redigering" type="button">×</button></div>
+<form id="editorForm">
+<div class="field-group">
+<h3>Kuverten</h3>
+<div class="field"><label for="e-frontTitle">Overskrift</label><input id="e-frontTitle" maxlength="160" placeholder="Skriv din egen overskrift…"></div>
+<div class="field"><label for="e-frontNote">Hilsen</label><textarea rows="3" maxlength="1500" id="e-frontNote" placeholder="Skriv din personlige julehilsen…"></textarea></div>
+</div>
+<div class="field-group" style="margin-top:16px">
+<h3>Gachamaskinen</h3>
+<div class="field"><label for="e-machineTitle">Overskrift</label><input id="e-machineTitle" maxlength="160" placeholder="Skriv en overskrift…"></div>
+<div class="field"><label for="e-machineNote">Besked</label><textarea rows="3" maxlength="1500" id="e-machineNote" placeholder="Skriv en besked…"></textarea></div>
+</div>
+<div class="field-group" style="margin-top:16px"><h3>De tre mulige kapsler</h3>
+<div class="gift-editor"><div class="gift-name"><i class="color-dot"></i> Lyserød kapsel</div><div class="field"><label for="g0-title">Gave</label><input id="g0-title" maxlength="140" placeholder="Navnet på oplevelsen"></div><div class="field"><label for="g0-msg">Besked</label><textarea id="g0-msg" rows="2" maxlength="1500" placeholder="Skriv din besked i kapslen…"></textarea></div></div>
+<div class="gift-editor"><div class="gift-name"><i class="color-dot green"></i> Grøn kapsel</div><div class="field"><label for="g1-title">Gave</label><input id="g1-title" maxlength="140" placeholder="Navnet på oplevelsen"></div><div class="field"><label for="g1-msg">Besked</label><textarea id="g1-msg" rows="2" maxlength="1500" placeholder="Skriv din besked i kapslen…"></textarea></div></div>
+<div class="gift-editor"><div class="gift-name"><i class="color-dot gold"></i> Gylden kapsel</div><div class="field"><label for="g2-title">Gave</label><input id="g2-title" maxlength="140" placeholder="Navnet på oplevelsen"></div><div class="field"><label for="g2-msg">Besked</label><textarea id="g2-msg" rows="2" maxlength="1500" placeholder="Skriv din besked i kapslen…"></textarea></div></div>
+</div>
+<div class="editor-actions" style="margin-top:20px"><button class="primary" type="submit">Gem og se kortet</button><div class="row"><button id="downloadBtn" class="ghost" type="button">Hent færdigt julekort</button><button id="linkBtn" class="ghost" type="button">Kopiér kortlink</button></div><p class="notice">Den downloadede HTML-fil åbner direkte i en browser uden redigering eller internet. Kortlinket indeholder dine tekster og kræver, at modtageren har adgang til hjemmesiden.</p></div>
+</form>
+</section>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const defaults=JSON.parse($('card-data').textContent);
+const originalHTML='<!doctype html>\n'+document.documentElement.outerHTML;
+const fields=['frontTitle','frontNote','machineTitle','machineNote'];
+const colors=[['#fff2ef','#e781a0'],['#fdfef0','#8ab9a5'],['#fff9e7','#ebbd71']];
+function clean(value,max){return typeof value==='string'?value.slice(0,max):''}
+function normalize(data){return {recipient:!!data.recipient,...Object.fromEntries(fields.map(k=>[k,clean(data[k],k.endsWith('Title')?160:1500)])),gifts:[0,1,2].map(i=>({title:clean(data.gifts?.[i]?.title,140),message:clean(data.gifts?.[i]?.message,1500)}))}}
+function decodeHash(){try{const raw=location.hash.match(/^#kort=(.+)$/)?.[1];if(!raw)return null;const bytes=Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return normalize({...JSON.parse(new TextDecoder().decode(bytes)),recipient:true})}catch{return null}}
+let config=decodeHash()||normalize(defaults);
+if(!config.recipient){try{const stored=localStorage.getItem('julepost-card-v1');if(stored)config=normalize({...JSON.parse(stored),recipient:false})}catch{}}
+const isReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const delay=(f,ms)=>setTimeout(f,isReduced?Math.min(ms,60):ms);
+function render(){document.body.classList.toggle('recipient',config.recipient);for(const field of fields){const el=$(field);el.textContent=config[field];el.hidden=!config[field].trim()}$('letterWriting').textContent=config.frontTitle.trim()||'Glædelig jul'}
+render();
+let phase='idle',current=null,openTimer=null,drawTimer=null;
+const windowBalls=[...document.querySelectorAll('.window .capsule')];
+const drawsInMemory=new Map();
+function drawKey(){
+  // Distinguish the editor preview from a given personalized recipient card.
+  const text=JSON.stringify(config);
+  let hash=2166136261;
+  for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619)>>>0;
+  return 'julepost-draw-v2-'+(config.recipient?'recipient-':'preview-')+hash.toString(36);
+}
+function getDraw(){
+  const key=drawKey(),valid=v=>v&&Number.isInteger(v.index)&&v.index>=0&&v.index<3&&typeof v.revealed==='boolean';
+  try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved)){drawsInMemory.set(key,saved);return saved}}catch{}
+  return drawsInMemory.get(key)||null;
+}
+function persistDraw(record){
+  const key=drawKey();drawsInMemory.set(key,record);
+  try{localStorage.setItem(key,JSON.stringify(record))}catch{}
+}
+function showPage(which){const front=which==='front';document.body.classList.toggle('game-active',!front);$('frontPage').hidden=!front;$('machinePage').hidden=front;window.scrollTo({top:0,behavior:'instant'});}
+function color(el,index){el.style.setProperty('--top',colors[index][0]);el.style.setProperty('--bottom',colors[index][1]);}
+function restoreMachine(){
+  clearTimeout(drawTimer);
+  const record=getDraw();current=record?record.index:null;
+  phase=!record?'idle':record.revealed?'finished':'ready';
+  $('machine').classList.remove('shaking');
+  $('knob').style.transform='rotate(0deg)';
+  $('knob').disabled=!!record;
+  $('tray').classList.toggle('ready',phase==='ready');
+  $('tray').disabled=phase!=='ready';
+  $('actionBtn').disabled=false;
+  windowBalls.forEach((el,i)=>el.classList.toggle('used',i===current));
+  if(record)color($('trayCapsule'),current);
+  $('actionBtn').textContent=phase==='idle'?'Drej håndtaget':phase==='ready'?'Tag kapslen':'Se din gave igen';
+  $('status').textContent=phase==='idle'?'Du kan trække én tilfældig kapsel':phase==='ready'?'Din kapsel er landet!':'Din ene overraskelse er trukket ♡';
+}
+function resetFront(){clearTimeout(openTimer);$('envelopeBtn').classList.remove('opening');$('envelopeBtn').disabled=false;$('openInstruction').style.opacity='1';$('prizeModal').hidden=true;restoreMachine();showPage('front')}
+restoreMachine();
+$('envelopeBtn').addEventListener('click',()=>{$('envelopeBtn').classList.add('opening');$('envelopeBtn').disabled=true;$('openInstruction').style.opacity='0';openTimer=delay(()=>{restoreMachine();showPage('machine');$('actionBtn').focus({preventScroll:true})},1420)});
+$('backBtn').addEventListener('click',()=>{resetFront();$('envelopeBtn').focus({preventScroll:true})});
+function draw(){
+  if(phase!=='idle')return;
+  // Commit immediately so returning to the envelope or refreshing cannot reroll.
+  if(getDraw()){restoreMachine();return}
+  current=Math.floor(Math.random()*3);
+  persistDraw({index:current,revealed:false});
+  phase='drawing';
+  $('knob').disabled=true;$('actionBtn').disabled=true;
+  $('status').textContent='En lille overraskelse er på vej…';
+  $('machine').classList.add('shaking');$('knob').style.transform='rotate(360deg)';color($('trayCapsule'),current);
+  drawTimer=delay(()=>{windowBalls[current].classList.add('used');$('machine').classList.remove('shaking');$('tray').classList.add('ready');$('tray').disabled=false;$('actionBtn').disabled=false;$('actionBtn').textContent='Tag kapslen';$('status').textContent='Din kapsel er landet!';phase='ready'},850)
+}
+$('knob').addEventListener('click',draw);
+function take(){
+  if(phase!=='ready')return;phase='taken';
+  $('tray').classList.remove('ready');$('tray').disabled=true;$('actionBtn').disabled=true;
+  $('revealArt').hidden=false;$('revealArt').classList.remove('opened');color($('revealCapsule'),current);
+  $('prizeKicker').textContent='En lille overraskelse';$('prizeTitle').textContent='Din kapsel er klar';$('prizeBody').hidden=true;
+  $('revealBtn').textContent='Åbn kapslen';$('prizeModal').hidden=false;$('revealBtn').focus()
+}
+$('tray').addEventListener('click',take);
+function showPrize(){
+  const record=getDraw();if(!record)return;
+  current=record.index;persistDraw({index:current,revealed:true});phase='revealed';
+  color($('revealCapsule'),current);$('revealArt').hidden=false;$('revealArt').classList.add('opened');
+  $('prizeKicker').textContent='Din julegave';$('prizeTitle').textContent=config.gifts[current].title.trim()||'En overraskelse';
+  $('prizeBody').textContent=config.gifts[current].message;$('prizeBody').hidden=!config.gifts[current].message.trim();
+  $('revealBtn').textContent='Tilbage til kortet';$('prizeModal').hidden=false;$('revealBtn').focus()
+}
+$('actionBtn').addEventListener('click',()=>{if(phase==='idle')draw();else if(phase==='ready')take();else if(phase==='finished')showPrize()});
+$('revealBtn').addEventListener('click',()=>{if(phase==='taken'){showPrize()}else if(phase==='revealed'){$('prizeModal').hidden=true;restoreMachine();$('actionBtn').focus()}});
+function fillEditor(){for(const key of fields){$('e-'+key).value=config[key]}for(let i=0;i<3;i++){$('g'+i+'-title').value=config.gifts[i].title;$('g'+i+'-msg').value=config.gifts[i].message}}
+function readEditor(){return normalize({recipient:false,...Object.fromEntries(fields.map(k=>[k,$('e-'+k).value])),gifts:[0,1,2].map(i=>({title:$('g'+i+'-title').value,message:$('g'+i+'-msg').value}))})}
+function saveEditor(){config=readEditor();try{localStorage.setItem('julepost-card-v1',JSON.stringify(config))}catch{}render()}
+function closeEditor(){ $('editorModal').hidden=true;$('editBtn').focus({preventScroll:true}) }
+$('editBtn').addEventListener('click',()=>{fillEditor();$('editorModal').hidden=false;$('e-frontTitle').focus()});
+$('closeEdit').addEventListener('click',closeEditor);
+$('editorForm').addEventListener('submit',e=>{e.preventDefault();saveEditor();resetFront();closeEditor();say('Kortet er gemt ♡')});
+let toastTimer;
+function say(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function recipientData(){return {...readEditor(),recipient:true}}
+function htmlEncodeJSON(data){return JSON.stringify(data).replace(/</g,'\\u003c')}
+$('downloadBtn').addEventListener('click',()=>{const html=originalHTML.replace(/(<script id="card-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+htmlEncodeJSON(recipientData())+b);const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='julekort.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);say('Julekortet er klar til at sende ♡')});
+$('linkBtn').addEventListener('click',async()=>{const bytes=new TextEncoder().encode(JSON.stringify(recipientData()));let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);const encoded=btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');const url=location.href.split('#')[0]+'#kort='+encoded;try{await navigator.clipboard.writeText(url);say('Kortlink kopieret ♡')}catch{const input=document.createElement('textarea');input.value=url;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch{}input.remove();if(ok)say('Kortlink kopieret ♡');else{prompt('Kopiér dette kortlink:',url)}}});
+document.addEventListener('keydown',e=>{const modal=!$('editorModal').hidden?$('editorModal'):!$('prizeModal').hidden?$('prizeModal'):null;if(!modal)return;if(e.key==='Escape'&&modal===$('editorModal')){closeEditor();return}if(e.key==='Tab'){const nodes=[...modal.querySelectorAll('button:not([disabled]),input,textarea')].filter(el=>!el.hidden&&el.offsetParent!==null);if(nodes.length){if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}}}});
+</script>
+</body>
+</html>
