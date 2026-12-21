@@ -113,8 +113,8 @@ h1,h2,p{margin:0}
 .knob-label{position:absolute;bottom:4%;left:2%;width:66%;font-size:11px;font-weight:750;letter-spacing:.03em;color:#b06e80}
 .tray{position:absolute;right:4%;bottom:10%;width:27%;height:56%;background:linear-gradient(180deg,#8d5568,#b27c8c 65%,#754657);border:2px solid #825363;border-radius:12px 12px 7px 7px;box-shadow:inset 0 6px 2px #542e3d33;overflow:hidden;display:grid;place-items:center}
 .tray .capsule{width:72%;left:auto;right:auto;bottom:7%;z-index:2;opacity:0;transform:translateY(-65px) rotate(15deg);pointer-events:none}
-.tray.ready{cursor:pointer;box-shadow:0 0 0 5px #dab16f66,inset 0 5px 2px #542e3d33}
-.tray.ready .capsule{opacity:1;transform:translateY(0) rotate(8deg);pointer-events:auto;animation:drop .45s cubic-bezier(.2,.7,.45,1.25)}
+.tray.ready{cursor:default;box-shadow:0 0 0 5px #dab16f66,inset 0 5px 2px #542e3d33}
+.tray.ready .capsule{opacity:1;transform:translateY(0) rotate(8deg);pointer-events:none;animation:drop .45s cubic-bezier(.2,.7,.45,1.25)}
 @keyframes drop{from{transform:translateY(-60px) rotate(-60deg)}to{transform:translateY(0) rotate(8deg)}}
 .tray:after{content:"";position:absolute;bottom:1px;left:4px;right:4px;height:6px;background:#f3b2c1;border-radius:0 0 4px 4px;opacity:.5}
 .machine-base{position:absolute;bottom:0;left:-1%;right:-1%;height:6%;border:2px solid #a14c63;border-radius:8px 8px 12px 12px;background:linear-gradient(#e87c8e,#c34c64);box-shadow:inset 0 3px 0 #fbc0c7}
@@ -157,7 +157,7 @@ body.game-active .flake{display:none}
 </style>
 </head>
 <body>
-<script id="card-data" type="application/json">{"recipient":true,"frontTitle":"Sarah \u003c3","frontNote":"Hej søde. Her kommer et alternativt julekort, der også gemmer på en lille overraskelse som vi kan dele, for det har du fortjent!","machineTitle":"Træk en bold og se hvad der gemmer sig ","machineNote":"Nogle af gaverne kan både indløses i København og Århus","gifts":[{"title":"En tur i biografen","message":"Du har vundet en tur i biffen til en valgfri film "},{"title":"Tur på museum","message":"Du har vundet en tur på et valgfrit museum "},{"title":"Sauna + massage ","message":"Du har vundet en tur i sauna og efterfølgende en massage "}]}</script>
+<script id="card-data" type="application/json">{"recipient":true,"frontTitle":"Sarah \u003c3","frontNote":"Hej søde. Her kommer et alternativt julekort, der også gemmer på en lille overraskelse som vi kan dele, for det har du fortjent!","machineTitle":"Træk en bold og se hvad der gemmer sig ","machineNote":"Gaverne kan både indløses i København og Århus","gifts":[{"title":"En tur i biografen","message":"Du har vundet en tur i biffen til en valgfri film "},{"title":"Tur på museum","message":"Du har vundet en tur på et valgfrit museum "},{"title":"Sauna + massage ","message":"Du har vundet en tur i sauna og efterfølgende en massage "}]}</script>
 <div class="background" aria-hidden="true"></div>
 <span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✳</span><span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✧</span><span class="flake" aria-hidden="true">❄</span>
 <div class="snowfall" aria-hidden="true"><span style="--x:7%;--size:25px;--speed:15s;--delay:-9s;--sway:34px;--color:#dfa3b5;--static-top:5%">❄</span><span style="--x:17%;--size:18px;--speed:12s;--delay:-2s;--sway:-25px;--color:#a4c6b7;--static-top:22%">✧</span><span style="--x:27%;--size:30px;--speed:18s;--delay:-7s;--sway:42px;--color:#e3adb8;--static-top:39%">❅</span><span style="--x:37%;--size:13px;--speed:13s;--delay:-8s;--sway:18px;--color:#d7b4bd;--static-top:56%">✦</span><span style="--x:48%;--size:21px;--speed:17s;--delay:-1s;--sway:-38px;--color:#f3c4d2;--static-top:73%">❄</span><span style="--x:58%;--size:16px;--speed:14s;--delay:-10s;--sway:28px;--color:#b4d2c0;--static-top:90%">✧</span><span style="--x:67%;--size:28px;--speed:21s;--delay:-4s;--sway:-27px;--color:#dfa3b5;--static-top:17%">❄</span><span style="--x:78%;--size:22px;--speed:12s;--delay:-6s;--sway:32px;--color:#dba8b6;--static-top:34%">❅</span><span style="--x:91%;--size:34px;--speed:19s;--delay:-13s;--sway:-35px;--color:#ebacbe;--static-top:51%">❄</span><span style="--x:3%;--size:14px;--speed:10s;--delay:-3s;--sway:24px;--color:#edc3cd;--static-top:68%">✧</span><span style="--x:12%;--size:35px;--speed:23s;--delay:-18s;--sway:36px;--color:#e8b6c4;--static-top:85%">❅</span><span style="--x:31%;--size:20px;--speed:16s;--delay:-11s;--sway:32px;--color:#b0c9b8;--static-top:12%">❄</span><span style="--x:53%;--size:15px;--speed:12s;--delay:-8s;--sway:-24px;--color:#e6b3bb;--static-top:29%">✧</span><span style="--x:72%;--size:13px;--speed:15s;--delay:-12s;--sway:31px;--color:#e5aabc;--static-top:46%">✦</span><span style="--x:84%;--size:17px;--speed:14s;--delay:-1s;--sway:-26px;--color:#a7c7b9;--static-top:63%">❆</span><span style="--x:97%;--size:20px;--speed:17s;--delay:-8s;--sway:-35px;--color:#d9a1b5;--static-top:80%">❄</span></div>
@@ -178,14 +178,14 @@ body.game-active .flake{display:none}
 </div>
 </section>
 <section class="page machine-page" id="machinePage" hidden aria-label="Gachamaskine">
-<div class="machine-copy"><div class="tiny">✧ &nbsp; Én af tre overraskelser &nbsp; ✧</div><h1 class="headline" id="machineTitle" hidden></h1><p class="custom-note" id="machineNote" hidden></p></div>
+<div class="machine-copy"><h1 class="headline" id="machineTitle" hidden></h1><p class="custom-note" id="machineNote" hidden></p></div>
 <div class="machine-shell" id="machine">
 <div class="cat" aria-hidden="true"><div class="cat-ear left"></div><div class="cat-ear right"></div><div class="cat-face"><i class="cat-mark"></i><i class="cat-eye l"></i><i class="cat-eye r"></i><i class="cat-nose"></i><i class="cat-smile"></i><i class="cat-cheek l"></i><i class="cat-cheek r"></i></div><div class="scarf"></div><div class="bow"><b></b></div></div>
 <div class="machine-foot left"></div><div class="machine-foot right"></div><div class="machine-body"></div><div class="machine-top"></div><div class="machine-label">♡ JULEGACHA ♡</div>
 <div class="window" aria-hidden="true"><div class="shelf"></div><div class="capsule pink"></div><div class="capsule green"></div><div class="capsule gold"></div></div>
 <div class="machine-lower"><div class="coin" aria-hidden="true">♡ DREJ</div><div class="divider-line"></div>
 <button class="knob" id="knob" type="button" aria-label="Drej håndtaget"><span class="knob-handle"></span></button>
-<button class="tray" id="tray" type="button" aria-label="Tag kapslen" disabled><span class="capsule" id="trayCapsule"></span></button>
+<div class="tray" id="tray" aria-hidden="true"><span class="capsule" id="trayCapsule"></span></div>
 </div><div class="machine-base"></div>
 </div>
 <div class="machine-status" id="status" role="status" aria-live="polite">Du kan trække én tilfældig kapsel</div>
@@ -196,8 +196,8 @@ body.game-active .flake{display:none}
 <section class="dialog prize-dialog" role="dialog" aria-modal="true" aria-labelledby="prizeTitle">
 <div class="reveal-art" id="revealArt" aria-hidden="true"><span class="capsule" id="revealCapsule"></span><span class="sparkle a">✦</span><span class="sparkle b">✧</span></div>
 <div class="tiny" id="prizeKicker">En lille overraskelse</div>
-<h2 id="prizeTitle">Din kapsel er klar</h2><p class="prize-body" id="prizeBody" hidden></p>
-<button class="primary" type="button" id="revealBtn">Åbn kapslen</button>
+<h2 id="prizeTitle">Din julegave</h2><p class="prize-body" id="prizeBody" hidden></p>
+<button class="primary" type="button" id="revealBtn">Tilbage til kortet</button>
 </section>
 </div>
 <script>
@@ -227,53 +227,53 @@ function color(el,index){el.style.setProperty('--top',colors[index][0]);el.style
 function restoreMachine(){
   clearTimeout(drawTimer);
   const record=getDraw();current=record?record.index:null;
-  phase=!record?'idle':record.revealed?'finished':'ready';
+  phase=!record?'idle':record.revealed?'finished':'landing';
   $('machine').classList.remove('shaking');
   $('knob').style.transform='rotate(0deg)';
   $('knob').disabled=!!record;
-  $('tray').classList.toggle('ready',phase==='ready');
-  $('tray').disabled=phase!=='ready';
-  $('actionBtn').disabled=false;
+  $('tray').classList.toggle('ready',phase==='landing');
+  $('actionBtn').disabled=phase==='landing';
   windowBalls.forEach((el,i)=>el.classList.toggle('used',i===current));
   if(record)color($('trayCapsule'),current);
-  $('actionBtn').textContent=phase==='idle'?'Drej håndtaget':phase==='ready'?'Tag kapslen':'Se din gave igen';
-  $('status').textContent=phase==='idle'?'Du kan trække én tilfældig kapsel':phase==='ready'?'Din kapsel er landet!':'Din ene overraskelse er trukket ♡';
+  $('actionBtn').textContent=phase==='idle'?'Drej håndtaget':phase==='landing'?'Åbner din gave…':'Se din gave igen';
+  $('status').textContent=phase==='idle'?'Du kan trække én tilfældig kapsel':phase==='landing'?'Din kapsel er landet!':'Din ene overraskelse er trukket ♡';
+}
+function scheduleReveal(){
+  clearTimeout(drawTimer);
+  if(phase!=='landing'||$('machinePage').hidden)return;
+  drawTimer=delay(()=>{if(phase==='landing'&&!$('machinePage').hidden)showPrize()},620)
 }
 function resetFront(){clearTimeout(openTimer);$('envelopeBtn').classList.remove('opening');$('envelopeBtn').disabled=false;$('openInstruction').style.opacity='1';$('prizeModal').hidden=true;restoreMachine();showPage('front')}
 restoreMachine();
-$('envelopeBtn').addEventListener('click',()=>{$('envelopeBtn').classList.add('opening');$('envelopeBtn').disabled=true;$('openInstruction').style.opacity='0';openTimer=delay(()=>{restoreMachine();showPage('machine');$('actionBtn').focus({preventScroll:true})},1420)});
+$('envelopeBtn').addEventListener('click',()=>{$('envelopeBtn').classList.add('opening');$('envelopeBtn').disabled=true;$('openInstruction').style.opacity='0';openTimer=delay(()=>{restoreMachine();showPage('machine');if(phase==='landing'){scheduleReveal()}else{$('actionBtn').focus({preventScroll:true})}},1420)});
 $('backBtn').addEventListener('click',()=>{resetFront();$('envelopeBtn').focus({preventScroll:true})});
 function draw(){
   if(phase!=='idle')return;
-  // Commit immediately so returning to the envelope cannot reroll; refresh starts fresh.
-  if(getDraw()){restoreMachine();return}
+  // Commit immediately: returning to the envelope cannot reroll.
+  if(getDraw()){restoreMachine();scheduleReveal();return}
   current=Math.floor(Math.random()*3);
   persistDraw({index:current,revealed:false});
   phase='drawing';
   $('knob').disabled=true;$('actionBtn').disabled=true;
   $('status').textContent='En lille overraskelse er på vej…';
   $('machine').classList.add('shaking');$('knob').style.transform='rotate(360deg)';color($('trayCapsule'),current);
-  drawTimer=delay(()=>{windowBalls[current].classList.add('used');$('machine').classList.remove('shaking');$('tray').classList.add('ready');$('tray').disabled=false;$('actionBtn').disabled=false;$('actionBtn').textContent='Tag kapslen';$('status').textContent='Din kapsel er landet!';phase='ready'},850)
+  drawTimer=delay(()=>{
+    windowBalls[current].classList.add('used');$('machine').classList.remove('shaking');$('tray').classList.add('ready');
+    phase='landing';$('actionBtn').textContent='Åbner din gave…';$('status').textContent='Din kapsel er landet!';
+    scheduleReveal();
+  },850)
 }
 $('knob').addEventListener('click',draw);
-function take(){
-  if(phase!=='ready')return;phase='taken';
-  $('tray').classList.remove('ready');$('tray').disabled=true;$('actionBtn').disabled=true;
-  $('revealArt').hidden=false;$('revealArt').classList.remove('opened');color($('revealCapsule'),current);
-  $('prizeKicker').textContent='En lille overraskelse';$('prizeTitle').textContent='Din kapsel er klar';$('prizeBody').hidden=true;
-  $('revealBtn').textContent='Åbn kapslen';$('prizeModal').hidden=false;$('revealBtn').focus()
-}
-$('tray').addEventListener('click',take);
 function showPrize(){
   const record=getDraw();if(!record)return;
-  current=record.index;persistDraw({index:current,revealed:true});phase='revealed';
+  current=record.index;persistDraw({index:current,revealed:true});phase='revealed';$('actionBtn').disabled=true;
   color($('revealCapsule'),current);$('revealArt').hidden=false;$('revealArt').classList.add('opened');
   $('prizeKicker').textContent='Din julegave';$('prizeTitle').textContent=config.gifts[current].title.trim()||'En overraskelse';
   $('prizeBody').textContent=config.gifts[current].message;$('prizeBody').hidden=!config.gifts[current].message.trim();
   $('revealBtn').textContent='Tilbage til kortet';$('prizeModal').hidden=false;$('revealBtn').focus()
 }
-$('actionBtn').addEventListener('click',()=>{if(phase==='idle')draw();else if(phase==='ready')take();else if(phase==='finished')showPrize()});
-$('revealBtn').addEventListener('click',()=>{if(phase==='taken'){showPrize()}else if(phase==='revealed'){$('prizeModal').hidden=true;restoreMachine();$('actionBtn').focus()}});
+$('actionBtn').addEventListener('click',()=>{if(phase==='idle')draw();else if(phase==='finished')showPrize()});
+$('revealBtn').addEventListener('click',()=>{if(phase==='revealed'){$('prizeModal').hidden=true;restoreMachine();$('actionBtn').focus()}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Tab'&&!$('prizeModal').hidden){e.preventDefault();$('revealBtn').focus()}
 });
