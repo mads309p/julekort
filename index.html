@@ -139,26 +139,6 @@ h1,h2,p{margin:0}
 .prize-dialog h2{color:#ac4057;font-size:30px;line-height:1.12;letter-spacing:-.04em;white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
 .prize-dialog .prize-body{color:#956571;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere;width:100%}
 .prize-dialog .primary{width:100%}
-.editor-dialog{text-align:left;width:min(100%,565px);padding:24px;display:grid;gap:18px}
-.editor-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.editor-header h2{font-size:27px;letter-spacing:-.05em;color:#a83c54}
-.editor-header p{margin-top:4px;color:#966570;font-size:14px;line-height:1.5}
-.close{border:1px solid #ecc8ce;background:#fff0f3;width:37px;height:37px;flex-shrink:0;border-radius:50%;font-size:23px;line-height:1;display:grid;place-items:center}
-.field-group{border-top:1px dashed #ddbac0;padding-top:14px;display:grid;gap:11px}
-.field-group h3{margin:0;font-size:16px;font-weight:900;color:#aa4d63}
-.field{display:grid;gap:5px}
-.field label{font-size:13px;font-weight:750;color:#986472}
-.field input,.field textarea{width:100%;border:1.5px solid #e6c3c9;border-radius:10px;background:#fffdfa;padding:10px 12px;color:#70364a;font-size:15px;line-height:1.45;resize:vertical}
-.field input::placeholder,.field textarea::placeholder{color:#be9ca5}
-.gift-editor{padding:12px;background:#fff1f3;border:1px solid #efd0d6;border-radius:13px;display:grid;gap:10px}
-.gift-name{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:850;color:#9f5568}
-.color-dot{width:14px;height:14px;border-radius:50%;background:#e58aa0;border:1px solid #b66b7e}.color-dot.green{background:#8cbaa4;border-color:#6b9b84}.color-dot.gold{background:#ecc07a;border-color:#bf9760}
-.editor-actions{display:grid;gap:10px}
-.editor-actions .row{display:flex;gap:9px;flex-wrap:wrap}
-.editor-actions .row button{flex:1}
-.notice{font-size:13px;color:#956d76;line-height:1.5}
-.toast{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);background:#763b4e;color:white;font-size:14px;font-weight:750;border-radius:30px;padding:12px 22px;box-shadow:0 5px 20px #78445744;max-width:90%;text-align:center}
-body.recipient .edit-only{display:none!important}
 body.recipient .topbar{justify-content:center}
 body.recipient .brand{opacity:.8}
 @media(min-height:850px){.machine-shell{width:min(83vw,334px)}.machine-page{gap:16px}}
@@ -181,7 +161,7 @@ body.game-active .flake{display:none}
 <div class="background" aria-hidden="true"></div>
 <span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✳</span><span class="flake" aria-hidden="true">❄</span><span class="flake" aria-hidden="true">✧</span><span class="flake" aria-hidden="true">❄</span>
 <div class="snowfall" aria-hidden="true"><span style="--x:7%;--size:25px;--speed:15s;--delay:-9s;--sway:34px;--color:#dfa3b5;--static-top:5%">❄</span><span style="--x:17%;--size:18px;--speed:12s;--delay:-2s;--sway:-25px;--color:#a4c6b7;--static-top:22%">✧</span><span style="--x:27%;--size:30px;--speed:18s;--delay:-7s;--sway:42px;--color:#e3adb8;--static-top:39%">❅</span><span style="--x:37%;--size:13px;--speed:13s;--delay:-8s;--sway:18px;--color:#d7b4bd;--static-top:56%">✦</span><span style="--x:48%;--size:21px;--speed:17s;--delay:-1s;--sway:-38px;--color:#f3c4d2;--static-top:73%">❄</span><span style="--x:58%;--size:16px;--speed:14s;--delay:-10s;--sway:28px;--color:#b4d2c0;--static-top:90%">✧</span><span style="--x:67%;--size:28px;--speed:21s;--delay:-4s;--sway:-27px;--color:#dfa3b5;--static-top:17%">❄</span><span style="--x:78%;--size:22px;--speed:12s;--delay:-6s;--sway:32px;--color:#dba8b6;--static-top:34%">❅</span><span style="--x:91%;--size:34px;--speed:19s;--delay:-13s;--sway:-35px;--color:#ebacbe;--static-top:51%">❄</span><span style="--x:3%;--size:14px;--speed:10s;--delay:-3s;--sway:24px;--color:#edc3cd;--static-top:68%">✧</span><span style="--x:12%;--size:35px;--speed:23s;--delay:-18s;--sway:36px;--color:#e8b6c4;--static-top:85%">❅</span><span style="--x:31%;--size:20px;--speed:16s;--delay:-11s;--sway:32px;--color:#b0c9b8;--static-top:12%">❄</span><span style="--x:53%;--size:15px;--speed:12s;--delay:-8s;--sway:-24px;--color:#e6b3bb;--static-top:29%">✧</span><span style="--x:72%;--size:13px;--speed:15s;--delay:-12s;--sway:31px;--color:#e5aabc;--static-top:46%">✦</span><span style="--x:84%;--size:17px;--speed:14s;--delay:-1s;--sway:-26px;--color:#a7c7b9;--static-top:63%">❆</span><span style="--x:97%;--size:20px;--speed:17s;--delay:-8s;--sway:-35px;--color:#d9a1b5;--static-top:80%">❄</span></div>
-<header class="topbar"><div class="brand"><span class="heart">♡</span> Julepost</div><button class="ghost edit-only" id="editBtn" type="button" aria-label="Redigér julekort">✎ <span>Redigér kort</span></button></header>
+<header class="topbar"><div class="brand"><span class="heart">♡</span> Julepost</div></header>
 <main>
 <section class="page" id="frontPage" aria-label="Julekortets kuvert">
 <div class="intro-content">
@@ -220,35 +200,10 @@ body.game-active .flake{display:none}
 <button class="primary" type="button" id="revealBtn">Åbn kapslen</button>
 </section>
 </div>
-<div class="modal" id="editorModal" hidden>
-<section class="dialog editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
-<div class="editor-header"><div><h2 id="editorTitle">Gør kortet til dit eget</h2><p>Alle tekstfelter må være tomme. Dine ændringer gemmes i denne browser.</p></div><button class="close" id="closeEdit" aria-label="Luk redigering" type="button">×</button></div>
-<form id="editorForm">
-<div class="field-group">
-<h3>Kuverten</h3>
-<div class="field"><label for="e-frontTitle">Overskrift</label><input id="e-frontTitle" maxlength="160" placeholder="Skriv din egen overskrift…"></div>
-<div class="field"><label for="e-frontNote">Hilsen</label><textarea rows="3" maxlength="1500" id="e-frontNote" placeholder="Skriv din personlige julehilsen…"></textarea></div>
-</div>
-<div class="field-group" style="margin-top:16px">
-<h3>Gachamaskinen</h3>
-<div class="field"><label for="e-machineTitle">Overskrift</label><input id="e-machineTitle" maxlength="160" placeholder="Skriv en overskrift…"></div>
-<div class="field"><label for="e-machineNote">Besked</label><textarea rows="3" maxlength="1500" id="e-machineNote" placeholder="Skriv en besked…"></textarea></div>
-</div>
-<div class="field-group" style="margin-top:16px"><h3>De tre mulige kapsler</h3>
-<div class="gift-editor"><div class="gift-name"><i class="color-dot"></i> Lyserød kapsel</div><div class="field"><label for="g0-title">Gave</label><input id="g0-title" maxlength="140" placeholder="Navnet på oplevelsen"></div><div class="field"><label for="g0-msg">Besked</label><textarea id="g0-msg" rows="2" maxlength="1500" placeholder="Skriv din besked i kapslen…"></textarea></div></div>
-<div class="gift-editor"><div class="gift-name"><i class="color-dot green"></i> Grøn kapsel</div><div class="field"><label for="g1-title">Gave</label><input id="g1-title" maxlength="140" placeholder="Navnet på oplevelsen"></div><div class="field"><label for="g1-msg">Besked</label><textarea id="g1-msg" rows="2" maxlength="1500" placeholder="Skriv din besked i kapslen…"></textarea></div></div>
-<div class="gift-editor"><div class="gift-name"><i class="color-dot gold"></i> Gylden kapsel</div><div class="field"><label for="g2-title">Gave</label><input id="g2-title" maxlength="140" placeholder="Navnet på oplevelsen"></div><div class="field"><label for="g2-msg">Besked</label><textarea id="g2-msg" rows="2" maxlength="1500" placeholder="Skriv din besked i kapslen…"></textarea></div></div>
-</div>
-<div class="editor-actions" style="margin-top:20px"><button class="primary" type="submit">Gem og se kortet</button><div class="row"><button id="downloadBtn" class="ghost" type="button">Hent færdigt julekort</button><button id="linkBtn" class="ghost" type="button">Kopiér kortlink</button></div><p class="notice">Den downloadede HTML-fil åbner direkte i en browser uden redigering eller internet. Kortlinket indeholder dine tekster og kræver, at modtageren har adgang til hjemmesiden.</p></div>
-</form>
-</section>
-</div>
-<div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const defaults=JSON.parse($('card-data').textContent);
-const originalHTML='<!doctype html>\n'+document.documentElement.outerHTML;
 const fields=['frontTitle','frontNote','machineTitle','machineNote'];
 const colors=[['#fff2ef','#e781a0'],['#fdfef0','#8ab9a5'],['#fff9e7','#ebbd71']];
 function clean(value,max){return typeof value==='string'?value.slice(0,max):''}
@@ -258,7 +213,7 @@ let config=decodeHash()||normalize(defaults);
 if(!config.recipient){try{const stored=localStorage.getItem('julepost-card-v1');if(stored)config=normalize({...JSON.parse(stored),recipient:false})}catch{}}
 const isReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const delay=(f,ms)=>setTimeout(f,isReduced?Math.min(ms,60):ms);
-function render(){document.body.classList.toggle('recipient',config.recipient);for(const field of fields){const el=$(field);el.textContent=config[field];el.hidden=!config[field].trim()}$('letterWriting').textContent=config.frontTitle.trim()||'Glædelig jul'}
+function render(){document.body.classList.add('recipient');for(const field of fields){const el=$(field);el.textContent=config[field];el.hidden=!config[field].trim()}$('letterWriting').textContent=config.frontTitle.trim()||'Glædelig jul'}
 render();
 let phase='idle',current=null,openTimer=null,drawTimer=null;
 const windowBalls=[...document.querySelectorAll('.window .capsule')];
@@ -331,20 +286,9 @@ function showPrize(){
 }
 $('actionBtn').addEventListener('click',()=>{if(phase==='idle')draw();else if(phase==='ready')take();else if(phase==='finished')showPrize()});
 $('revealBtn').addEventListener('click',()=>{if(phase==='taken'){showPrize()}else if(phase==='revealed'){$('prizeModal').hidden=true;restoreMachine();$('actionBtn').focus()}});
-function fillEditor(){for(const key of fields){$('e-'+key).value=config[key]}for(let i=0;i<3;i++){$('g'+i+'-title').value=config.gifts[i].title;$('g'+i+'-msg').value=config.gifts[i].message}}
-function readEditor(){return normalize({recipient:false,...Object.fromEntries(fields.map(k=>[k,$('e-'+k).value])),gifts:[0,1,2].map(i=>({title:$('g'+i+'-title').value,message:$('g'+i+'-msg').value}))})}
-function saveEditor(){config=readEditor();try{localStorage.setItem('julepost-card-v1',JSON.stringify(config))}catch{}render()}
-function closeEditor(){ $('editorModal').hidden=true;$('editBtn').focus({preventScroll:true}) }
-$('editBtn').addEventListener('click',()=>{fillEditor();$('editorModal').hidden=false;$('e-frontTitle').focus()});
-$('closeEdit').addEventListener('click',closeEditor);
-$('editorForm').addEventListener('submit',e=>{e.preventDefault();saveEditor();resetFront();closeEditor();say('Kortet er gemt ♡')});
-let toastTimer;
-function say(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
-function recipientData(){return {...readEditor(),recipient:true}}
-function htmlEncodeJSON(data){return JSON.stringify(data).replace(/</g,'\\u003c')}
-$('downloadBtn').addEventListener('click',()=>{const html=originalHTML.replace(/(<script id="card-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+htmlEncodeJSON(recipientData())+b);const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='julekort.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);say('Julekortet er klar til at sende ♡')});
-$('linkBtn').addEventListener('click',async()=>{const bytes=new TextEncoder().encode(JSON.stringify(recipientData()));let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);const encoded=btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');const url=location.href.split('#')[0]+'#kort='+encoded;try{await navigator.clipboard.writeText(url);say('Kortlink kopieret ♡')}catch{const input=document.createElement('textarea');input.value=url;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch{}input.remove();if(ok)say('Kortlink kopieret ♡');else{prompt('Kopiér dette kortlink:',url)}}});
-document.addEventListener('keydown',e=>{const modal=!$('editorModal').hidden?$('editorModal'):!$('prizeModal').hidden?$('prizeModal'):null;if(!modal)return;if(e.key==='Escape'&&modal===$('editorModal')){closeEditor();return}if(e.key==='Tab'){const nodes=[...modal.querySelectorAll('button:not([disabled]),input,textarea')].filter(el=>!el.hidden&&el.offsetParent!==null);if(nodes.length){if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}}}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Tab'&&!$('prizeModal').hidden){e.preventDefault();$('revealBtn').focus()}
+});
 </script>
 </body>
 </html>
